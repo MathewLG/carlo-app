@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSession } from 'next-auth/react';
 import { formatDate } from '@utils/format';
 import AdminNav from '@components/AdminNav';
@@ -23,15 +23,23 @@ function JoinCode() {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
+  // Set once a change is answered, so a first load that answers later never
+  // puts back the state from before it.
+  const changed = useRef(false);
+
   useEffect(() => {
-    send('/api/admin/join-code', 'GET').then(setState).catch((e) => setError(e.message));
+    send('/api/admin/join-code', 'GET')
+      .then((loaded) => changed.current || setState(loaded))
+      .catch((e) => changed.current || setError(e.message));
   }, []);
 
   const run = async (action, done) => {
     setError('');
     setMessage('');
     try {
-      setState(await action());
+      const next = await action();
+      changed.current = true;
+      setState(next);
       setMessage(done);
       return true;
     } catch (e) {
