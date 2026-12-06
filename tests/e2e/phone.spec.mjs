@@ -47,3 +47,15 @@ test('the timeline fits a phone screen, with the menu link', async ({ page }) =>
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test('the home page explains how to put the app on an iPhone, until dismissed', async ({ page }) => {
+  const tip = page.getByRole('complementary', { name: 'Ten Carlo App en tu teléfono' });
+  await expect(tip).toBeVisible();
+  await expect(tip).toContainText('Agregar a inicio');
+  await expectAccessible(page);
+  await tip.getByRole('button', { name: 'Entendido' }).click();
+  await expect(tip).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('article')).toHaveCount(1);
+  await expect(tip).toHaveCount(0);
+});

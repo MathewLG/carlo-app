@@ -3,6 +3,7 @@ import { Caveat, Fredoka, Nunito } from 'next/font/google';
 import Link from 'next/link';
 import Nav from '@components/Nav';
 import Provider from '@components/Provider';
+import { THEME_COLOR } from './manifest';
 
 // Fonts chosen in DESIGN.md: Fredoka for headings, Nunito for reading.
 const display = Fredoka({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
@@ -14,7 +15,12 @@ export const metadata = {
   // Each page names itself: 'Línea del tiempo · Carlo App'.
   title: { default: 'Carlo App', template: '%s · Carlo App' },
   description: 'Recuerdos y mensajes de la familia para Carlo.',
+  // Added to an iPhone's home screen, it opens full screen under this name.
+  appleWebApp: { capable: true, title: 'Carlo App', statusBarStyle: 'default' },
 };
+
+// The phone's status bar matches the page, so the installed app reads as one surface.
+export const viewport = { themeColor: THEME_COLOR };
 
 const RootLayout = ({ children }) => (
   <html lang="es" className={`${display.variable} ${body.variable} ${hand.variable}`}>

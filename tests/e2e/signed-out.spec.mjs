@@ -37,6 +37,19 @@ test.describe('signed out @smoke', () => {
     expect(response.headers()['content-type']).toContain('image/');
   });
 
+  test('phones can add the app to the home screen', async ({ page, request }) => {
+    await page.goto('/');
+    const href = await page.locator('link[rel="manifest"]').getAttribute('href');
+    const manifest = await (await request.get(href)).json();
+    expect(manifest.display).toBe('standalone');
+    const appleIcon = await page.locator('link[rel="apple-touch-icon"]').getAttribute('href');
+    for (const src of [...manifest.icons.map((icon) => icon.src), appleIcon]) {
+      const response = await request.get(src);
+      expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toBe('image/png');
+    }
+  });
+
   test('the page never scrolls sideways', async ({ page }) => {
     await page.goto('/');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
