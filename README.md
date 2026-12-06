@@ -41,6 +41,10 @@ node --env-file=.env.local scripts/migrate-invites.mjs --db carlo_app           
 node --env-file=.env.local scripts/make-admin.mjs you@gmail.com --db carlo_app  # make an account the admin
 ```
 
+## Phone app
+
+The site can be added to a phone's home screen, where it opens full screen like an app: `app/manifest.js` describes it, and the home page shows family members how to add it (`components/InstallHint.jsx`). The icons are drawn by `node scripts/icons.mjs`; rerun it after changing the drawing and commit the PNGs it writes.
+
 ## CI
 
 GitHub Actions runs `.github/workflows/ci.yml` on every pull request. `main` only accepts a merge when the `ci-passed` check and the preview smoke test pass. `smoke.yml` checks each Vercel deployment from outside, and `weekly.yml` reruns everything on Mondays.

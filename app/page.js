@@ -1,5 +1,6 @@
 import Feed from '@components/Feed';
 import CarloBanner from '@components/CarloBanner';
+import InstallHint from '@components/InstallHint';
 
 const Home = () => (
   <section className="mt-6">
@@ -14,6 +15,7 @@ const Home = () => (
       mientras crece, y él podrá entrar a leerlo todo cuando cumpla la edad que la familia eligió.
     </p>
     <CarloBanner />
+    <InstallHint />
     <Feed />
   </section>
 );
