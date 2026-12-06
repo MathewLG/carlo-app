@@ -12,6 +12,8 @@ const setFamilyCode = async (browser, admin) => {
   await signIn(context, admin);
   const page = await context.newPage();
   await page.goto('/admin/familia');
+  // Like a person, wait for the page to say where things stand before typing.
+  await expect(page.getByText('Todavía no hay código')).toBeVisible();
   await page.getByLabel('Elegir un código').fill(FAMILY_CODE);
   await page.getByRole('button', { name: 'Guardar código' }).click();
   await expect(page.getByText('Abierto: quien tenga el código puede unirse.')).toBeVisible();
@@ -37,6 +39,33 @@ test('a new relative is sent to the join page and gets in with the family code',
   await page.getByRole('button', { name: 'Entrar' }).click();
   await expect(page).toHaveURL('/');
   await expect(page.getByText('Bienvenido a casa')).toBeVisible();
+});
+
+test('a saved code stays saved when the page’s first load answers late', async ({ page, context }) => {
+  await signIn(context, await seedUser({ role: 'admin' }));
+  // Hold the first status check until the new code has been saved.
+  let saved;
+  const savedNow = new Promise((resolve) => { saved = resolve; });
+  await page.route('**/api/admin/join-code', async (route) => {
+    if (route.request().method() !== 'GET') {
+      await route.fulfill({ response: await route.fetch() });
+      setTimeout(saved, 200); // after the page has shown the saved code
+      return;
+    }
+    const response = await route.fetch(); // asked before the save, so it says "no code"
+    await savedNow;
+    await route.fulfill({ response });
+  });
+
+  const lateAnswer = page.waitForResponse((r) => r.url().endsWith('/api/admin/join-code') && r.request().method() === 'GET');
+  await page.goto('/admin/familia');
+  await page.getByLabel('Elegir un código').fill(FAMILY_CODE);
+  await page.getByRole('button', { name: 'Guardar código' }).click();
+  await expect(page.getByText('Código guardado.')).toBeVisible();
+  await lateAnswer;
+  await page.evaluate(() => new Promise(requestAnimationFrame)); // let the page react to it
+  await expect(page.getByText('Abierto: quien tenga el código puede unirse.')).toBeVisible();
+  await expect(page.getByText('Todavía no hay código')).toHaveCount(0);
 });
 
 test('someone not on the list cannot reach any other page', async ({ page, context }) => {

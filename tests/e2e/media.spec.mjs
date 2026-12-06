@@ -35,7 +35,8 @@ test('a memory with a photo, a caption and a voice note', async ({ page, context
   // the note is still saved, just shown without its time.
   await expect(card.getByText(browserName === 'webkit' ? /^Nota de voz/ : 'Nota de voz · 0:02')).toBeVisible();
   // The photo was shrunk on the way: 3000 px wide became 2000.
-  expect(await photo.evaluate((img) => img.naturalWidth)).toBe(2000);
+  // Visible comes first: the frame has its size before the file arrives.
+  await expect.poll(() => photo.evaluate((img) => img.naturalWidth)).toBe(2000);
   await expectAccessible(page);
 
   // The whole photo opens on tap and closes with Escape.
@@ -101,7 +102,7 @@ for (const [label, olderBrowser] of [
     await expect(page).toHaveURL('/');
     const photo = page.locator('article', { hasText: label }).getByRole('img', { name: /^Foto/ });
     await expect(photo).toBeVisible();
-    expect(await photo.evaluate((img) => img.naturalWidth)).toBe(2000);
+    await expect.poll(() => photo.evaluate((img) => img.naturalWidth)).toBe(2000);
   });
 }
 
