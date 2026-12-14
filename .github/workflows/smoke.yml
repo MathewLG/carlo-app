@@ -32,6 +32,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The image comes from the deployed commit but Playwright comes from main,
+      # so they differ while a Playwright update waits in a PR. Fetch the
+      # browser main's Playwright expects; it does nothing when they match.
+      - run: npx playwright install chromium
       - run: npx playwright test --project=chromium
       - uses: actions/upload-artifact@v7
         if: failure()
