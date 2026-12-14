@@ -88,7 +88,7 @@ jobs:
     # Ubuntu's mirrors took 8 minutes for 85 seconds of tests). Its version
     # must match @playwright/test; tests/unit/ci.test.js checks that.
     container:
-      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
       options: --user 1001
     strategy:
       fail-fast: false

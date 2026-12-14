@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     # Browsers come preinstalled, as in ci.yml.
     container:
-      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
       options: --user 1001
     env:
       SMOKE_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
