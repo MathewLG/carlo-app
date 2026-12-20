@@ -1,8 +1,194 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/* Tokens mirror DESIGN.md. Change them there first. */
+@theme {
+  /* The fonts next/font loads in app/layout.js. Their variables have their
+     own names: a token that read var(--font-display) would point at itself. */
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  /* Photo captions only, written like a pen on an instant print. */
+  --font-hand: var(--font-caveat), cursive;
+
+  --color-carlo-blue: #004aad;
+  --color-sky: #0cc0df;
+  --color-sun: #ffc93c;
+  --color-ink: #14274a;
+  --color-ink-soft: #46607f;
+  --color-cloud: #eef7ff;
+  --color-danger: #b42318;
+
+  /* Hard offset, no blur: the "sticker" motif from DESIGN.md. */
+  --shadow-sticker: 4px 4px 0 0 #14274a;
+  --shadow-sticker-sm: 3px 3px 0 0 #14274a;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility app {
+  @apply mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pb-24 sm:px-8;
+}
+
+@utility btn {
+  /* Buttons share the sticker outline and press down on click (MOTION 1). */
+  @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border-2 border-ink px-4 py-2 font-display text-base font-semibold shadow-sticker-sm transition-transform duration-100;
+  &:active {
+    @apply translate-x-[2px] translate-y-[2px] shadow-none;
+  }
+  &:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+}
+
+@utility btn-primary {
+  /* Variants: always used together with .btn, e.g. "btn btn-primary". */
+  @apply bg-carlo-blue text-white;
+}
+
+@utility btn-sun {
+  /* The single accent: only the "add a memory" action uses sun. */
+  @apply bg-sun text-ink;
+}
+
+@utility btn-outline {
+  @apply bg-white text-ink;
+}
+
+@utility btn-danger {
+  @apply border-danger bg-white text-danger shadow-none;
+}
+
+@utility link {
+  @apply font-semibold text-carlo-blue underline decoration-2 underline-offset-4 hover:decoration-sky;
+}
+
+@utility field {
+  @apply mt-2 w-full rounded-xl border-2 border-ink bg-white p-3 text-base text-ink placeholder:text-ink-soft;
+}
+
+@utility label {
+  @apply font-display text-lg font-semibold text-ink;
+}
+
+@utility sticker {
+  @apply rounded-2xl border-2 border-ink bg-white p-5 shadow-sticker;
+}
+
+@utility tag-chip {
+  @apply inline-flex min-h-[32px] items-center rounded-full border-2 border-ink bg-sky px-3 font-display text-sm font-semibold text-ink;
+}
+
+@utility instant-photo {
+  /* An instant-camera print: white frame, wide bottom edge for a handwritten
+     caption, a small tilt and the same hard shadow as the stickers. */
+  @apply block w-full border-2 border-ink bg-white p-3 pb-2 text-left shadow-sticker;
+  transform: rotate(-1.5deg);
+  & img {
+    @apply block aspect-square w-full border border-ink/20 object-cover;
+  }
+  & figcaption {
+    @apply min-h-10 px-1 pt-2 font-hand text-2xl leading-tight text-ink;
+  }
+}
+
+@utility timeline {
+  /* Línea del tiempo: a dashed path with a dot per moment. On phones the path
+     runs down the left; from md up it runs down the middle and the moments
+     alternate sides. Age signposts sit on the path. No motion (MOTION 1). */
+  @apply relative pl-8;
+  &::before {
+    content: '';
+    @apply absolute bottom-0 left-3 top-0 border-l-4 border-dashed border-sky;
+  }
+  @media (min-width: 768px) {
+    @apply pl-0;
+    &::before {
+      @apply left-1/2 -translate-x-1/2;
+    }
+  }
+}
+
+@utility timeline-item {
+  @apply relative mb-10;
+  @media (min-width: 768px) {
+    @apply flex flex-col;
+    &:nth-child(even) .timeline-card {
+      @apply ml-auto pl-10 pr-0;
+    }
+    &:nth-child(even) .timeline-card::before {
+      @apply -left-2 right-auto;
+    }
+  }
+}
+
+@utility timeline-card {
+  @apply relative;
+  &::before {
+    content: '';
+    @apply absolute left-[-1.6rem] top-6 h-4 w-4 rounded-full border-2 border-ink bg-sun;
+  }
+  @media (min-width: 768px) {
+    @apply w-1/2 pr-10;
+    .timeline-item:nth-child(even) & {
+      @apply ml-auto pl-10 pr-0;
+    }
+    &::before {
+      @apply -right-2 left-auto;
+    }
+    .timeline-item:nth-child(even) &::before {
+      @apply -left-2 right-auto;
+    }
+  }
+}
+
+@utility timeline-marker {
+  @apply relative -ml-8 mb-4 inline-block rounded-full border-2 border-ink bg-carlo-blue px-3 py-1 font-display text-sm font-semibold text-white;
+  @media (min-width: 768px) {
+    @apply ml-0 self-center;
+  }
+}
+
+@utility status-text {
+  @apply text-center text-lg text-ink-soft;
+}
+
+@utility memory-grid {
+  /* Masonry of memories. Alternating tilt makes them read as notes on a fridge. */
+  @apply columns-1 gap-6 sm:columns-2 lg:columns-3;
+  & > * {
+    @apply mb-6 break-inside-avoid;
+  }
+  & > *:nth-child(odd) {
+    transform: rotate(-0.8deg);
+  }
+  & > *:nth-child(even) {
+    transform: rotate(0.8deg);
+  }
+}
 
 @layer base {
+  /* Tailwind v4 dropped the pointer cursor on buttons; v3 had it, and a
+     pointing hand tells people a sticker button can be pressed. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
   body {
     @apply bg-cloud font-body text-ink antialiased;
   }
@@ -17,138 +203,6 @@
   :focus-visible {
     outline: 3px solid #004aad;
     outline-offset: 3px;
-  }
-}
-
-@layer components {
-  .app {
-    @apply mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pb-24 sm:px-8;
-  }
-
-  /* Buttons share the sticker outline and press down on click (MOTION 1). */
-  .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border-2 border-ink px-4 py-2 font-display text-base font-semibold shadow-sticker-sm transition-transform duration-100;
-  }
-  .btn:active {
-    @apply translate-x-[2px] translate-y-[2px] shadow-none;
-  }
-  .btn:disabled {
-    @apply cursor-not-allowed opacity-60;
-  }
-  /* Variants: always used together with .btn, e.g. "btn btn-primary". */
-  .btn-primary {
-    @apply bg-carlo-blue text-white;
-  }
-  /* The single accent: only the "add a memory" action uses sun. */
-  .btn-sun {
-    @apply bg-sun text-ink;
-  }
-  .btn-outline {
-    @apply bg-white text-ink;
-  }
-  .btn-danger {
-    @apply border-danger bg-white text-danger shadow-none;
-  }
-
-  .link {
-    @apply font-semibold text-carlo-blue underline decoration-2 underline-offset-4 hover:decoration-sky;
-  }
-
-  .field {
-    @apply mt-2 w-full rounded-xl border-2 border-ink bg-white p-3 text-base text-ink placeholder:text-ink-soft;
-  }
-
-  .label {
-    @apply font-display text-lg font-semibold text-ink;
-  }
-
-  .sticker {
-    @apply rounded-2xl border-2 border-ink bg-white p-5 shadow-sticker;
-  }
-
-  .tag-chip {
-    @apply inline-flex min-h-[32px] items-center rounded-full border-2 border-ink bg-sky px-3 font-display text-sm font-semibold text-ink;
-  }
-
-  /* An instant-camera print: white frame, wide bottom edge for a handwritten
-     caption, a small tilt and the same hard shadow as the stickers. */
-  .instant-photo {
-    @apply block w-full border-2 border-ink bg-white p-3 pb-2 text-left shadow-sticker;
-    transform: rotate(-1.5deg);
-  }
-  .instant-photo img {
-    @apply block aspect-square w-full border border-ink/20 object-cover;
-  }
-  .instant-photo figcaption {
-    @apply min-h-[2.5rem] px-1 pt-2 font-hand text-2xl leading-tight text-ink;
-  }
-
-  /* Línea del tiempo: a dashed path with a dot per moment. On phones the path
-     runs down the left; from md up it runs down the middle and the moments
-     alternate sides. Age signposts sit on the path. No motion (MOTION 1). */
-  .timeline {
-    @apply relative pl-8;
-  }
-  .timeline::before {
-    content: '';
-    @apply absolute bottom-0 left-3 top-0 border-l-4 border-dashed border-sky;
-  }
-  .timeline-item {
-    @apply relative mb-10;
-  }
-  .timeline-card {
-    @apply relative;
-  }
-  .timeline-card::before {
-    content: '';
-    @apply absolute -left-[1.6rem] top-6 h-4 w-4 rounded-full border-2 border-ink bg-sun;
-  }
-  .timeline-marker {
-    @apply relative -ml-8 mb-4 inline-block rounded-full border-2 border-ink bg-carlo-blue px-3 py-1 font-display text-sm font-semibold text-white;
-  }
-  @media (min-width: 768px) {
-    .timeline {
-      @apply pl-0;
-    }
-    .timeline::before {
-      @apply left-1/2 -translate-x-1/2;
-    }
-    .timeline-item {
-      @apply flex flex-col;
-    }
-    .timeline-marker {
-      @apply ml-0 self-center;
-    }
-    .timeline-card {
-      @apply w-1/2 pr-10;
-    }
-    .timeline-item:nth-child(even) .timeline-card {
-      @apply ml-auto pl-10 pr-0;
-    }
-    .timeline-card::before {
-      @apply -right-2 left-auto;
-    }
-    .timeline-item:nth-child(even) .timeline-card::before {
-      @apply -left-2 right-auto;
-    }
-  }
-
-  .status-text {
-    @apply text-center text-lg text-ink-soft;
-  }
-
-  /* Masonry of memories. Alternating tilt makes them read as notes on a fridge. */
-  .memory-grid {
-    @apply columns-1 gap-6 sm:columns-2 lg:columns-3;
-  }
-  .memory-grid > * {
-    @apply mb-6 break-inside-avoid;
-  }
-  .memory-grid > *:nth-child(odd) {
-    transform: rotate(-0.8deg);
-  }
-  .memory-grid > *:nth-child(even) {
-    transform: rotate(0.8deg);
   }
 }
 

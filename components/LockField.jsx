@@ -70,7 +70,7 @@ const LockField = ({ value, onChange }) => {
             onChange={(e) => set({ age: e.target.value })}
             required
             aria-describedby="lock-age-day"
-            className="field max-w-[8rem]"
+            className="field max-w-32"
           />
           <span id="lock-age-day" className="mt-1 block text-sm text-ink-soft">
             {!birthDate && 'Primero hay que guardar la fecha de nacimiento de Carlo (Admin → Carlo).'}

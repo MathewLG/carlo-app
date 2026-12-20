@@ -6,10 +6,10 @@ import Provider from '@components/Provider';
 import { THEME_COLOR } from './manifest';
 
 // Fonts chosen in DESIGN.md: Fredoka for headings, Nunito for reading.
-const display = Fredoka({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
-const body = Nunito({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
+const display = Fredoka({ subsets: ['latin'], variable: '--font-fredoka', display: 'swap' });
+const body = Nunito({ subsets: ['latin'], variable: '--font-nunito', display: 'swap' });
 // Handwriting for instant-photo captions.
-const hand = Caveat({ subsets: ['latin'], variable: '--font-hand', display: 'swap' });
+const hand = Caveat({ subsets: ['latin'], variable: '--font-caveat', display: 'swap' });
 
 export const metadata = {
   // Each page names itself: 'Línea del tiempo · Carlo App'.

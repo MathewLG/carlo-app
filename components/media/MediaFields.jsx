@@ -143,7 +143,7 @@ const MediaFields = ({ media, setMedia }) => {
               />
             </label>
             <div className="flex flex-wrap gap-3">
-              <label className="btn btn-outline cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-carlo-blue">
+              <label className="btn btn-outline cursor-pointer focus-within:outline-solid focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-carlo-blue">
                 Cambiar foto
                 <input type="file" accept="image/*" onChange={pickPhoto} className="sr-only" />
               </label>
@@ -153,7 +153,7 @@ const MediaFields = ({ media, setMedia }) => {
             </div>
           </>
         ) : (
-          <label className="btn btn-outline cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-carlo-blue self-start">
+          <label className="btn btn-outline cursor-pointer focus-within:outline-solid focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-carlo-blue self-start">
             Agregar una foto
             <input type="file" accept="image/*" onChange={pickPhoto} className="sr-only" />
           </label>
@@ -178,7 +178,7 @@ const MediaFields = ({ media, setMedia }) => {
         ) : (
           <div className="flex flex-wrap items-center gap-4">
             <VoiceRecorder onRecorded={setVoice} onError={setError} />
-            <label className="link cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-carlo-blue">
+            <label className="link cursor-pointer focus-within:outline-solid focus-within:outline-2 focus-within:outline-carlo-blue">
               o sube un audio
               <input type="file" accept="audio/*" onChange={pickVoice} className="sr-only" />
             </label>
