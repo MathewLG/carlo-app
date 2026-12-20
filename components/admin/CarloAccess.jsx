@@ -88,7 +88,7 @@ export default function CarloAccess() {
         </label>
         <label>
           <span className="label">Su acceso se abre cuando cumpla</span>
-          <input type="number" inputMode="numeric" min={1} max={MAX_ACCESS_AGE} value={form.carloAccessAge} onChange={set('carloAccessAge')} required className="field max-w-[8rem]" />
+          <input type="number" inputMode="numeric" min={1} max={MAX_ACCESS_AGE} value={form.carloAccessAge} onChange={set('carloAccessAge')} required className="field max-w-32" />
         </label>
         <fieldset className="flex flex-col gap-2">
           <legend className="label">Estado</legend>

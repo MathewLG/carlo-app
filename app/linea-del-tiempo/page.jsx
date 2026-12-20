@@ -145,7 +145,7 @@ function EventCard({ event, index, events, birthDate, admin, onChange }) {
           const long = memory.memory.length > PREVIEW_LENGTH;
           return (
             <li key={memory._id} className="flex flex-col gap-2 border-t-2 border-dashed border-ink/20 pt-4 first:border-t-0 first:pt-0">
-              {memory.photo && <InstantPhoto photo={memory.photo} className="max-w-[14rem]" />}
+              {memory.photo && <InstantPhoto photo={memory.photo} className="max-w-56" />}
               <p className="whitespace-pre-line leading-relaxed">
                 {long ? `${memory.memory.slice(0, PREVIEW_LENGTH).trimEnd()}…` : memory.memory}
               </p>
